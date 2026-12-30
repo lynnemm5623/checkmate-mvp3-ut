@@ -8,7 +8,7 @@ import { calcPay, fullDate, won } from "@/data"
 // 모든 급여 항목이 같은 구조를 쓴다: 금액 → 계산 방식 → 반영된 조건 → 근무 기록
 export function DetailScreen() {
   const { state, back } = useStore()
-  const { from, to } = state.period!
+  const { from, to } = state.period
   const item = calcPay(from, to).items.find((i) => i.key === state.item)!
   const applied = item.minutes > 0
 

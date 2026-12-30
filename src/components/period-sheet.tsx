@@ -9,7 +9,7 @@ import { useStore } from "@/store"
 import { MIN_DATE, TODAY, dateText, daysInRange, presetRange, type PeriodOption } from "@/data"
 
 interface Draft {
-  option: PeriodOption | null
+  option: PeriodOption
   from?: Date
   to?: Date
 }
@@ -29,8 +29,8 @@ export function PeriodSheet() {
 // 시트를 열 때마다 새로 만들어져, 적용하지 않고 닫은 선택은 남지 않는다
 function PeriodForm() {
   const { state, applyPeriod } = useStore()
-  const [draft, setDraft] = React.useState<Draft>(state.period ?? { option: null })
-  const [month, setMonth] = React.useState(draft.to ?? TODAY)
+  const [draft, setDraft] = React.useState<Draft>(state.period)
+  const [month, setMonth] = React.useState(state.period.to)
   const { option, from, to } = draft
 
   const choose = (v: string) => {
@@ -56,7 +56,7 @@ function PeriodForm() {
         <SheetDescription className="sr-only">예상 급여를 계산할 시작일과 종료일을 선택하세요.</SheetDescription>
       </SheetHeader>
       <div className="min-h-0 flex-1 overflow-y-auto px-5">
-        <ToggleGroup type="single" value={option ?? ""} onValueChange={choose} aria-label="기간 옵션">
+        <ToggleGroup type="single" value={option} onValueChange={choose} aria-label="기간 옵션">
           <ToggleGroupItem value="this">이번 달</ToggleGroupItem>
           <ToggleGroupItem value="last">지난달</ToggleGroupItem>
           <ToggleGroupItem value="custom">직접 선택</ToggleGroupItem>
@@ -101,8 +101,8 @@ function PeriodForm() {
         <Button
           size="lg"
           className="w-full"
-          disabled={!option || !from || !to}
-          onClick={() => option && from && to && applyPeriod({ option, from, to })}
+          disabled={!from || !to}
+          onClick={() => from && to && applyPeriod({ option, from, to })}
         >
           적용하기
         </Button>

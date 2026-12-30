@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CalendarDays, ChevronRight, Info } from "lucide-react"
+import { CalendarDays, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { AppBar, Body } from "@/components/shell"
@@ -8,7 +8,7 @@ import { PeriodSheet } from "@/components/period-sheet"
 import { useStore } from "@/store"
 import { calcPay, fullDate, hoursText, won, type PayItem, type Period } from "@/data"
 
-// 기간 선택 전: 조회 화면 / 선택 후: 결과 화면
+// 이번 달 결과로 시작하고, 기간을 바꾸면 모든 금액이 함께 갱신된다
 export function PayScreen() {
   const { state, back, payScroll } = useStore()
   const ref = React.useRef<HTMLElement>(null)
@@ -31,7 +31,7 @@ export function PayScreen() {
       <AppBar title="예상 급여" onBack={back} />
       <Body ref={ref} className="bg-neutral-50 pt-4">
         <PeriodCard period={period} />
-        {period ? <Result period={period} /> : <Guide />}
+        <Result period={period} />
       </Body>
       <BottomNav active="급여" />
       <PeriodSheet />
@@ -39,50 +39,22 @@ export function PayScreen() {
   )
 }
 
-function PeriodCard({ period }: { period: Period | null }) {
+function PeriodCard({ period }: { period: Period }) {
   const { setSheet } = useStore()
-  if (period)
-    return (
-      <Card className="py-3">
-        <CardContent className="flex items-center justify-between gap-2 pr-3">
-          <div>
-            <p className="text-xs text-muted-foreground">급여 산정 기간</p>
-            <p className="mt-0.5 text-[15px] font-semibold tabular-nums">
-              {fullDate(period.from)} ~ {fullDate(period.to)}
-            </p>
-          </div>
-          <Button variant="outline" className="h-11" onClick={() => setSheet(true)}>
-            <CalendarDays /> 기간 변경
-          </Button>
-        </CardContent>
-      </Card>
-    )
   return (
-    <Card>
-      <CardContent>
-        <h2 className="text-base font-semibold">급여 산정 기간</h2>
-        <dl className="mt-3 grid grid-cols-2 gap-2">
-          {["시작일", "종료일"].map((label) => (
-            <div key={label} className="rounded-lg bg-muted px-4 py-3">
-              <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="mt-0.5 text-sm text-muted-foreground">선택 안 됨</dd>
-            </div>
-          ))}
-        </dl>
-        <Button size="lg" className="mt-4 w-full" onClick={() => setSheet(true)}>
-          <CalendarDays className="size-5" /> 기간 선택
+    <Card className="py-3">
+      <CardContent className="flex items-center justify-between gap-2 pr-3">
+        <div>
+          <p className="text-xs text-muted-foreground">급여 산정 기간</p>
+          <p className="mt-0.5 text-[15px] font-semibold tabular-nums">
+            {fullDate(period.from)} ~ {fullDate(period.to)}
+          </p>
+        </div>
+        <Button variant="outline" className="h-11" onClick={() => setSheet(true)}>
+          <CalendarDays /> 기간 변경
         </Button>
       </CardContent>
     </Card>
-  )
-}
-
-function Guide() {
-  return (
-    <p className="mt-4 flex gap-2 px-1 text-sm leading-relaxed text-muted-foreground">
-      <Info className="mt-0.5 size-4 shrink-0" />
-      등록된 근로조건과 근무 기록을 바탕으로 예상 급여를 자동으로 계산해 드려요.
-    </p>
   )
 }
 

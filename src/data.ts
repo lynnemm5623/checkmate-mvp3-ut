@@ -125,6 +125,9 @@ export function presetRange(option: "this" | "last") {
   return { from: new Date(y, m, 1), to: new Date(y, m + 1, 0) }
 }
 
+// 홈 카드와 급여 조회 화면의 첫 기간. 두 화면의 금액이 항상 같도록 함께 쓴다.
+export const DEFAULT_PERIOD: Period = { option: "this", ...presetRange("this") }
+
 export const daysInRange = (from: Date, to: Date) => Math.round((to.getTime() - from.getTime()) / 86400000) + 1
 
 // ── 급여 계산 ──────────────────────────────────────────────

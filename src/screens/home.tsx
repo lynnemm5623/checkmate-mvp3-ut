@@ -3,13 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Body } from "@/components/shell"
 import { BottomNav } from "@/components/bottom-nav"
 import { useStore } from "@/store"
-import { REGULAR_DAYS, TODAY, WEEK_MIN, WORKPLACE, dateText, hoursText, nextShift, plannedShift, won } from "@/data"
+import { DEFAULT_PERIOD, REGULAR_DAYS, TODAY, WEEK_MIN, WORKPLACE, calcPay, dateText, hoursText, nextShift, plannedShift, won } from "@/data"
 
 // 공통 홈 순서: 오늘의 근무 → 예상 급여 → 근무 일정 → 급여 사전점검. 이동할 수 있는 카드에만 화살표를 표시한다.
 export function HomeScreen() {
   const { openPay } = useStore()
   const today = plannedShift(TODAY)
   const next = nextShift()
+  const pay = calcPay(DEFAULT_PERIOD.from, DEFAULT_PERIOD.to)
 
   return (
     <>
@@ -44,12 +45,13 @@ export function HomeScreen() {
           <Card>
             <CardHeader className="flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Wallet className="size-4" /> {TODAY.getMonth() + 1}월 예상 급여
+                <Wallet className="size-4" /> {DEFAULT_PERIOD.from.getMonth() + 1}월 예상 급여
               </CardTitle>
               <ChevronRight className="size-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">등록된 근무 기록을 기준으로 계산해요.</p>
+              <p className="text-3xl font-bold tracking-tight tabular-nums">{won(pay.total)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">등록된 근무 기록을 기준으로 계산했어요.</p>
             </CardContent>
           </Card>
         </button>

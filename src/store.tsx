@@ -1,16 +1,16 @@
 import * as React from "react"
-import type { ItemKey, Period } from "@/data"
+import { DEFAULT_PERIOD, type ItemKey, type Period } from "@/data"
 
 export type Screen = "home" | "pay" | "detail"
 
 interface AppState {
   stack: Screen[]
-  period: Period | null // 적용된 급여 산정 기간. 새로고침하면 초기화
+  period: Period // 적용된 급여 산정 기간
   item: ItemKey
   sheetOpen: boolean
 }
 
-const initial: AppState = { stack: ["home"], period: null, item: "base", sheetOpen: false }
+const initial: AppState = { stack: ["home"], period: DEFAULT_PERIOD, item: "base", sheetOpen: false }
 
 export interface ToastData {
   msg: string
@@ -70,7 +70,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     goHome: () => setState((s) => ({ ...s, stack: ["home"], sheetOpen: false })),
     openPay: () => {
       payScroll.current = 0
-      setState((s) => ({ ...s, stack: ["home", "pay"] }))
+      // 홈 카드의 금액과 이어지도록 들어올 때마다 이번 달부터 보여준다
+      setState((s) => ({ ...s, period: DEFAULT_PERIOD, stack: ["home", "pay"] }))
     },
     openDetail: (item) => setState((s) => ({ ...s, item, stack: ["home", "pay", "detail"] })),
     setSheet: (sheetOpen) => setState((s) => ({ ...s, sheetOpen })),
