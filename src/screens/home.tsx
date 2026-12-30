@@ -1,11 +1,11 @@
-import { CalendarDays, ChevronRight, Clock, Wallet } from "lucide-react"
+import { CalendarDays, ChevronRight, ClipboardCheck, Clock, Wallet } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Body } from "@/components/shell"
 import { BottomNav } from "@/components/bottom-nav"
 import { useStore } from "@/store"
 import { REGULAR_DAYS, TODAY, WEEK_MIN, WORKPLACE, dateText, hoursText, nextShift, plannedShift, won } from "@/data"
 
-// 공통 홈 순서: 오늘의 근무 → 예상 급여 → 근무 일정. 이동할 수 있는 카드에만 화살표를 표시한다.
+// 공통 홈 순서: 오늘의 근무 → 예상 급여 → 근무 일정 → 급여 사전점검. 이동할 수 있는 카드에만 화살표를 표시한다.
 export function HomeScreen() {
   const { openPay } = useStore()
   const today = plannedShift(TODAY)
@@ -64,6 +64,18 @@ export function HomeScreen() {
           <CardContent>
             <p className="font-semibold">매주 {REGULAR_DAYS.join(" · ")}</p>
             <p className="mt-0.5 text-sm text-muted-foreground">주 {hoursText(WEEK_MIN)} (휴게시간 제외)</p>
+          </CardContent>
+        </Card>
+
+        {/* 이번 UT 범위가 아니라 상세 화면이 없으므로 화살표와 터치 동작을 두지 않는다 */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <ClipboardCheck className="size-4" /> 급여 사전점검
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">근로조건과 근무 기록을 점검해요.</p>
           </CardContent>
         </Card>
       </Body>
