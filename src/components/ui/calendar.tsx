@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 import { cn } from "@/lib/utils"
 
+const SELECTED = "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary"
+
 // shadcn/ui Calendar. 모바일 터치에 맞춰 날짜 칸을 44px 높이로 키웠다.
 function Calendar({ className, classNames, ...props }: React.ComponentProps<typeof DayPicker>) {
   return (
@@ -27,12 +29,14 @@ function Calendar({ className, classNames, ...props }: React.ComponentProps<type
         today: "[&>button]:font-bold [&>button]:underline [&>button]:underline-offset-4",
         disabled: "text-neutral-300",
         range_start:
-          "bg-linear-to-r from-transparent from-50% to-neutral-200 to-50% [&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary",
+          `bg-linear-to-r from-transparent from-50% to-neutral-200 to-50% ${SELECTED}`,
         range_end:
-          "bg-linear-to-l from-transparent from-50% to-neutral-200 to-50% [&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary",
+          `bg-linear-to-l from-transparent from-50% to-neutral-200 to-50% ${SELECTED}`,
         range_middle: "bg-neutral-200 [&>button]:hover:bg-neutral-300",
         ...classNames,
       }}
+      // 이어지는 범위가 없는 하루 선택(종료일을 고르기 전의 시작일 등). 범위용 회색 배경은 뺀다.
+      modifiersClassNames={{ single: `bg-none! ${SELECTED}` }}
       components={{
         Chevron: ({ orientation }) =>
           orientation === "left" ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />,

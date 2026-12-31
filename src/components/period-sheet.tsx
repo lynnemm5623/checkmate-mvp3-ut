@@ -74,6 +74,8 @@ function PeriodForm() {
           endMonth={TODAY}
           disabled={{ before: MIN_DATE, after: TODAY }}
           selected={from ? { from, to } : undefined}
+          // 라이브러리는 종료일까지 있어야 양 끝을 강조하므로, 시작일만 골랐을 때도 바로 표시한다
+          modifiers={{ single: from && (!to || +from === +to) ? from : false }}
           onSelect={(_, day) => pick(day)}
         />
       </div>
