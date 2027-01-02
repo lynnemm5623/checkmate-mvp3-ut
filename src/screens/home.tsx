@@ -39,8 +39,8 @@ export function HomeScreen() {
         </Card>
 
         <button
-          onClick={openPay}
-          className="block w-full rounded-xl text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>div]:transition-colors [&>div]:active:bg-accent"
+          onClick={() => openPay()}
+          className="block w-full rounded-xl text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>div]:transition-colors [&>div]:duration-fast [&>div]:ease-standard [&>div]:active:bg-accent"
         >
           <Card>
             <CardHeader className="flex-row items-center justify-between">
